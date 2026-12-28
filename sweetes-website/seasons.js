@@ -2,11 +2,11 @@
    SWEET E'S SEASON SWITCH
    ---------------------------------------------------------
    To change the season, change the word in quotes below.
-   Options: "christmas"  or  "everyday"
+   Options: "christmas", "valentines" or "everyday"
    Save the file and the site updates in a minute or two.
    ========================================================= */
 
-const ACTIVE_SEASON = "christmas";
+const ACTIVE_SEASON = "valentines";
 
 /* Where every "Order" button goes (the shop page on this site). */
 const ORDER_URL = "menu.html";
@@ -79,6 +79,61 @@ const SEASONS = {
         { name: "Open Stocking",              price: "$10.00", note: "All milk. Kissed cookie, mini Krispie, 2 Or-E-Os and a gingerbread boy" },
         { name: "Small Fabric Gift Bag",      price: "$8.50",  note: "Assorted. A puddle, a Nella and a mini paddle" },
         { name: "Small Tote",                 price: "$5.75",  note: "A Merry Christmas bar, a Noel bar and 2 peppermint rods" }
+      ]
+    }
+  },
+
+  valentines: {
+    navLabel: "Valentine's",
+    squareCategory: "V-Day",              // Square category shown first in the shop
+    shopTitle: "Valentine's treats",
+    colors: {
+      paper:  "#fdf4f2",   // soft blush background
+      ink:    "#45161f",   // dark chocolate text
+      accent: "#a8204a",   // raspberry, buttons
+      deep:   "#6b1430",   // deep red, banner + footer
+      gold:   "#c48a76",   // rose gold lines
+      tint:   "#f8e7e4",   // shaded sections
+      line:   "#eed2cd"    // thin borders
+    },
+    snow: true,
+    photos: "images/valentines/",         // folder of product photos for this season
+    squareCards: true,
+    storyImage: "images/products/bare-pecan-brittle.jpg",
+    falling: "hearts",
+
+    banner: "Valentine's orders are open. Everything is made to order and ready within 3 business days.",
+
+    hero: {
+      eyebrow: "Valentine's Day at Sweet E's",
+      titleItalic: "Say it",
+      title: "in chocolate.",
+      text: "Hand-dipped strawberries, turtles and boxes made for the people you love. Valentine's falls on a Sunday this year, so get your order in early.",
+      button: "Order for Valentine's",
+      image: "images/valentines/hero.jpg",
+      imageAlt: "Chocolate covered strawberries"
+    },
+
+    featured: {
+      eyebrow: "Made for sharing",
+      title: "Valentine's favorites",
+      text: "Milk, dark or assorted. Every piece dipped by hand in small batches.",
+      items: [
+        { name: "Chocolate Covered Strawberries", price: "4 pack $9.50", note: "Fresh berries, dipped to order", image: "images/products/strawberries.jpg" },
+        { name: "Chocolate Lovers Box",  price: "$35.00", note: "Turtles, Buckeyes and Sea Salt Caramels", image: "images/products/chocolate-lovers-box.jpg" },
+        { name: "Turtles & Caramels",    price: "$25.00", note: "8 Turtles and 4 Sea Salt Caramels", image: "images/products/turtles-and-caramels.jpg" },
+        { name: "Sea Salt Caramels",     price: "4 pack $7.00", note: "Soft caramel with a pinch of sea salt", image: "images/products/sea-salt-caramels.jpg" }
+      ]
+    },
+
+    giftSets: {
+      eyebrow: "Saturday, February 13",
+      title: "Valentine's open house",
+      text: "Come see me in Richfield the day before Valentine's.",
+      items: [
+        { name: "Pickup", price: "Free", note: "At The Victorian in Richfield, by scheduled day and time" },
+        { name: "Delivery", price: "$15", note: "Up to 40 miles from Waukesha, and free on orders of $100 or more" },
+        { name: "Plan ahead", price: "3 business days", note: "Everything is made to order, so give me a little time" }
       ]
     }
   },

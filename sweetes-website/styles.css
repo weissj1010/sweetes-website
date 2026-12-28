@@ -228,3 +228,7 @@ h3{font-size:24px;font-weight:600}
 .thanks p{max-width:520px;margin:18px auto 30px}
 @media (max-width:980px){.shop-page .nav{display:none}}
 @media (max-width:640px){.p-grid{grid-template-columns:1fr 1fr;gap:14px}.p-body{padding:12px}.p-body h3{font-size:19px}.p-desc{display:none}.buy-row{flex-direction:column}.qty{justify-content:space-between}.btn-add{padding:12px 6px}}
+
+/* clean studio photos: no zoom needed to hide a busy background */
+.card .photo img.clean{transform:none}
+.card:hover .photo img.clean{transform:scale(1.05)}

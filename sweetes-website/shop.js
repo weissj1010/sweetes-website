@@ -53,7 +53,7 @@
     if (i > 0 && /assorted|all dark|all milk/i.test(n.slice(i + 3))) return [n.slice(0, i), n.slice(i + 3)];
     return [n, ''];
   }
-  function photo(item) { return PHOTOS[clean(item.name).toLowerCase()] || item.image || null; }
+  function photo(item) { var p = PHOTOS[clean(item.name).toLowerCase()]; return p ? (s.photos ? p.replace('images/products/', s.photos) : p) : item.image || null; }
 
   /* ---------- bag (kept in this browser only) ---------- */
   var KEY = 'sweetes-bag-v1', bag = [];
@@ -137,7 +137,8 @@
   function load() {
     return fetch('/api/menu?category=' + encodeURIComponent(cat))
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .catch(function () { return fetch(cat ? 'menu-christmas.json' : 'menu-everyday.json').then(function (r) { return r.json(); }); });
+      .catch(function () { return fetch('menu-' + ACTIVE_SEASON + '.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }); })
+      .catch(function () { return fetch('menu-everyday.json').then(function (r) { return r.json(); }); });
   }
 
   function card(item) {
@@ -193,6 +194,11 @@
   }).catch(function () {
     $('shop').innerHTML = '<p class="loading">The menu could not load. Please refresh, or email sweetes262@gmail.com to order.</p>';
   });
+
+  document.addEventListener('error', function (e) {
+    var i = e.target; if (i.tagName !== 'IMG' || !i.closest('.p-photo') || i.closest('.ph')) return;
+    i.parentNode.innerHTML = '<span class="ph big"><img src="images/logo.png" alt=""></span>';
+  }, true);
 
   renderBag();
   if (location.hash === '#bag') openBag();
