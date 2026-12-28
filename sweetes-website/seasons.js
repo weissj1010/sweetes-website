@@ -131,7 +131,7 @@ const SEASONS = {
       title: "Valentine's open house",
       text: "Come see me in Richfield the day before Valentine's.",
       items: [
-        { name: "Pickup", price: "Free", note: "At The Victorian in Richfield, by scheduled day and time" },
+        { name: "Pickup", price: "Free", note: "Local pickup in Waukesha" },
         { name: "Delivery", price: "$15", note: "Up to 40 miles from Waukesha, and free on orders of $100 or more" },
         { name: "Plan ahead", price: "3 business days", note: "Everything is made to order, so give me a little time" }
       ]
