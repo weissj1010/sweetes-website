@@ -1,11 +1,13 @@
 const crypto = require('crypto');
 const { square, LOCATION_ID } = require('./_square');
+const { ORDERS_OPEN_AT, ORDERS_OPEN_TEXT } = require('../seasons.js');
 
 const DELIVERY_FEE = 1500;        // $15.00
 const FREE_DELIVERY_AT = 10000;   // free on $100+
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST' });
+  if (!(Date.now() >= Date.parse(ORDERS_OPEN_AT))) return res.status(403).json({ error: 'Online ordering opens ' + ORDERS_OPEN_TEXT + '.' });
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const items = Array.isArray(body.items) ? body.items.slice(0, 60) : [];
