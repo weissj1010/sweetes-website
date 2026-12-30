@@ -11,6 +11,12 @@ const ACTIVE_SEASON = "valentines";
 /* Where every "Order" button goes (the shop page on this site). */
 const ORDER_URL = "menu.html";
 
+/* When online ordering opens (Wisconsin time). Until then people can look but not buy.
+   It opens by itself at this time. To keep it closed longer, change the date.
+   To open right away, change it to a date that has already passed. */
+const ORDERS_OPEN_AT = "2027-01-02T00:00:00-06:00";
+const ORDERS_OPEN_TEXT = "January 2";
+
 /* Square items to leave off the website menu (exact names from Square). */
 const HIDE_ITEMS = [
   "Little Debbie Cake",
@@ -167,3 +173,6 @@ const SEASONS = {
     giftSets: null
   }
 };
+
+/* Lets the checkout on the server read the same opening date. */
+if (typeof module !== "undefined") module.exports = { ORDERS_OPEN_AT, ORDERS_OPEN_TEXT };

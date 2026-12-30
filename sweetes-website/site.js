@@ -8,7 +8,8 @@
 
   function pic(p) { return s.photos ? p.replace('images/products/', s.photos) : p; }
 
-  $('banner').textContent = s.banner;
+  var closed = Date.now() < Date.parse(ORDERS_OPEN_AT);
+  $('banner').textContent = closed ? 'Online ordering opens ' + ORDERS_OPEN_TEXT + '. Take a look around until then.' : s.banner;
   $('hero-eyebrow').textContent = s.hero.eyebrow;
   $('hero-italic').textContent = s.hero.titleItalic;
   $('hero-title').textContent = s.hero.title;
@@ -45,6 +46,12 @@
   }
 
   document.querySelectorAll('.order-link').forEach(function (a) { a.href = ORDER_URL; if (/^https?:/.test(ORDER_URL)) { a.target = '_blank'; a.rel = 'noopener'; } });
+  /* before ordering opens, every order button just shows the menu */
+  if (closed) {
+    document.querySelectorAll('.btn.order-link').forEach(function (a) { a.textContent = a.classList.contains('btn-small') ? 'Menu' : 'See the menu'; });
+    document.querySelectorAll('.foot .order-link').forEach(function (a) { a.textContent = 'See the menu'; a.parentNode.lastChild.textContent = 'Ordering opens ' + ORDERS_OPEN_TEXT; });
+    var dup = document.querySelector('.hero-actions .text-link'); if (dup) dup.textContent = 'See the favorites';
+  }
   $('year').textContent = new Date().getFullYear();
 
   /* gentle snowfall in the hero */

@@ -10,6 +10,10 @@ Or just ask Claude: "switch Sweet E's to everyday" (or any season).
 Seasons ready now: christmas, valentines, everyday
 Coming next: easter, mothers-day, fall (caramel apples)
 
+WHEN ORDERING OPENS
+In seasons.js, ORDERS_OPEN_AT is the day online ordering turns on by itself.
+Before that day people can see everything but cannot order.
+
 THE MENU
 The order page pulls products and prices straight from Erin's Square.
 Change a price in Square and the website changes too.

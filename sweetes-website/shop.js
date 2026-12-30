@@ -4,7 +4,12 @@
   function $(id) { return document.getElementById(id); }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(c) { return '$' + (c / 100).toFixed(2); }
-  $('banner').textContent = s.banner;
+  var closed = Date.now() < Date.parse(ORDERS_OPEN_AT);
+  $('banner').textContent = closed ? 'Online ordering opens ' + ORDERS_OPEN_TEXT + '. Take a look around until then.' : s.banner;
+  if (closed) {
+    $('bag-open').hidden = true;
+    document.querySelector('.shop-head .eyebrow').textContent = 'Ordering opens ' + ORDERS_OPEN_TEXT;
+  }
   $('year').textContent = new Date().getFullYear();
 
   /* My own photos win over the Square ones when we have them. */
@@ -98,7 +103,7 @@
   ['method-pickup', 'method-delivery'].forEach(function (id) { $(id).addEventListener('change', renderBag); });
 
   var drawer = $('drawer');
-  function openBag() { $('toast').classList.remove('show'); drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); document.body.classList.add('no-scroll'); }
+  function openBag() { if (closed) return; $('toast').classList.remove('show'); drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); document.body.classList.add('no-scroll'); }
   function closeBag() { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); document.body.classList.remove('no-scroll'); }
   $('bag-open').addEventListener('click', openBag);
   drawer.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) closeBag(); });
@@ -112,6 +117,7 @@
   }
 
   $('checkout').addEventListener('click', function () {
+    if (closed) return;
     var btn = this, msg = $('checkout-msg');
     btn.disabled = true; btn.textContent = 'Opening checkout...'; msg.textContent = '';
     fetch('/api/checkout', {
@@ -153,8 +159,8 @@
       (multi ? '<label class="sr-only" for="v-' + esc(item.id) + '">Choose an option</label><select class="input sel" id="v-' + esc(item.id) + '">' +
         item.variations.map(function (v) { return '<option value="' + esc(v.id) + '">' + esc(v.name) + ' &middot; ' + money(v.price) + '</option>'; }).join('') + '</select>'
         : '<p class="p-price">' + money(lo) + '</p>') +
-      '<div class="buy-row"><div class="qty"><button type="button" data-q="-1" aria-label="One less">&minus;</button><span class="q">1</span><button type="button" data-q="1" aria-label="One more">+</button></div>' +
-      '<button type="button" class="btn btn-add">Add to bag</button></div>' +
+      (closed ? '<p class="p-tag" style="text-align:center;padding:12px 0">Order starting ' + esc(ORDERS_OPEN_TEXT) + '</p>' : '<div class="buy-row"><div class="qty"><button type="button" data-q="-1" aria-label="One less">&minus;</button><span class="q">1</span><button type="button" data-q="1" aria-label="One more">+</button></div>' +
+      '<button type="button" class="btn btn-add">Add to bag</button></div>') +
       (multi && lo !== hi ? '' : '') +
       '</div></div></article>';
   }
