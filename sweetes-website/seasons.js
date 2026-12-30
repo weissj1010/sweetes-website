@@ -42,7 +42,7 @@ const SEASONS = {
       gold:   "#b8955a"    // thin gold lines
     },
     snow: true,
-    storyImage: "images/christmas/ornament-round.jpg",   // photo next to "My story"
+    storyImage: "images/erin.jpg",   // photo next to "My story"
 
     banner: "Christmas orders are open. Everything is made to order and ready within 3 business days.",
 
@@ -105,7 +105,7 @@ const SEASONS = {
     snow: true,
     photos: "images/valentines/",         // folder of product photos for this season
     squareCards: true,
-    storyImage: "images/products/bare-pecan-brittle.jpg",
+    storyImage: "images/erin.jpg",
     falling: "hearts",
 
     banner: "Valentine's orders are open. Everything is made to order and ready within 3 business days.",
@@ -132,16 +132,7 @@ const SEASONS = {
       ]
     },
 
-    giftSets: {
-      eyebrow: "Saturday, February 13",
-      title: "Valentine's open house",
-      text: "Come see me in Richfield the day before Valentine's.",
-      items: [
-        { name: "Pickup", price: "Free", note: "Local pickup in Waukesha" },
-        { name: "Delivery", price: "$15", note: "Up to 40 miles from Waukesha, and free on orders of $100 or more" },
-        { name: "Plan ahead", price: "3 business days", note: "Everything is made to order, so give me a little time" }
-      ]
-    }
+    giftSets: null
   },
 
   everyday: {
@@ -155,7 +146,7 @@ const SEASONS = {
       gold:   "#b8955a"
     },
     snow: false,
-    storyImage: "images/products/bare-pecan-brittle.jpg",
+    storyImage: "images/erin.jpg",
 
     banner: "Everything is made to order and ready within 3 business days. Free local pickup.",
 

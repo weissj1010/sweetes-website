@@ -30,9 +30,6 @@
       return '<article class="card"><div class="photo' + (s.squareCards ? '' : ' tall') + '"><img' + (s.photos ? ' class="clean"' : '') + ' src="' + esc(pic(i.image)) + '" alt="' + esc(i.name) + '" loading="lazy"></div>' +
         '<h3>' + esc(i.name) + '</h3><p class="note">' + esc(i.note) + '</p><p class="price">' + esc(i.price) + '</p></article>';
     }).join('');
-    $('nav-season').textContent = s.navLabel || 'Seasonal';
-  } else {
-    $('nav-season').remove();
   }
 
   if (s.giftSets) {

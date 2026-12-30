@@ -183,7 +183,6 @@
     });
     groups = groups.filter(function (g) { return g.items.length; });
 
-    $('shop-nav').innerHTML = groups.map(function (g) { return '<a href="#' + g.id + '">' + esc(g.title) + '</a>'; }).join('');
     $('shop').innerHTML = '<nav class="chips" aria-label="Menu sections">' + groups.map(function (g) { return '<a href="#' + g.id + '">' + esc(g.title) + '</a>'; }).join('') + '</nav>' +
       groups.map(function (g) {
         return '<section class="menu-sec" id="' + g.id + '"><div class="sec-head"><h2>' + esc(g.title) + '</h2><div class="rule left"></div></div>' +

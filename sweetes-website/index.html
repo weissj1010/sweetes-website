@@ -11,21 +11,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
 
 <div class="banner" id="banner"></div>
 
 <header class="top">
   <div class="wrap top-inner">
-    <a href="#" class="brand"><img src="images/logo.png" alt="Sweet E's Homemade Confections logo"><span>Sweet E's</span></a>
-    <nav class="nav" id="nav">
-      <a href="#season" id="nav-season">Christmas</a>
-      <a href="#favorites">Favorites</a>
-      <a href="#boxes">Gift boxes</a>
-      <a href="#story">My story</a>
-      <a href="#how">How to order</a>
+    <a href="#top" class="brand"><img src="images/logo.png" alt="Sweet E's Homemade Confections logo"><span>Sweet E's</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#top">Home</a>
+      <a href="#story">My Story</a>
+      <a href="#events">Events</a>
+      <a href="menu.html">Menu</a>
     </nav>
-    <a class="btn btn-small order-link" href="#">Order</a>
   </div>
 </header>
 
@@ -114,7 +112,7 @@
 
   <section class="section" id="story">
     <div class="wrap story">
-      <div class="story-art"><img id="story-image" src="images/products/bare-pecan-brittle.jpg" alt="Handmade chocolate from Sweet E's"></div>
+      <div class="story-art"><img id="story-image" src="images/erin.jpg" alt="Erin setting out her handmade chocolates for an event"></div>
       <div class="story-text">
         <p class="eyebrow">My story</p>
         <h2>Rooted in <em>family tradition</em></h2>
@@ -124,6 +122,23 @@
         <p>Real peanut butter, fresh nuts, rich caramel. Nothing mass-produced. Every piece is made by me, for you.</p>
         <p class="signature">Erin</p>
       </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="events">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Come see me</p>
+        <h2>2027 open houses</h2>
+        <div class="rule"></div>
+        <p>The Victorian, 1872 State Road 175, Richfield, WI</p>
+      </div>
+      <div class="events">
+        <article class="event"><h3>Valentine's Day</h3><ul><li><b>Saturday, February 13</b><span>2 to 7 PM</span></li></ul></article>
+        <article class="event"><h3>Easter</h3><ul><li><b>Thursday, March 25</b><span>1 to 6 PM</span></li><li><b>Friday, March 26</b><span>1 to 6 PM</span></li><li><b>Saturday, March 27</b><span>10 AM to 5 PM</span></li></ul></article>
+        <article class="event"><h3>Mother's Day</h3><ul><li><b>Saturday, May 8</b><span>Noon to 6 PM</span></li></ul></article>
+      </div>
+      <p class="center small">Pre-order dates to be announced. Thanksgiving and Christmas dates coming later.</p>
     </div>
   </section>
 
