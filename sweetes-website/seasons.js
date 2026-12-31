@@ -154,7 +154,7 @@ const SEASONS = {
       eyebrow: "Hand-crafted. Family recipe.",
       titleItalic: "Chocolate",
       title: "worth savoring.",
-      text: "Real peanut butter, fresh nuts and rich caramel, dipped by hand in small batches in Waukesha.",
+      text: "Real peanut butter, fresh nuts and rich caramel, dipped by hand in small batches in Richfield.",
       button: "Start your order",
       image: "images/products/turtles.jpg",
       imageAlt: "Pecan turtles"
