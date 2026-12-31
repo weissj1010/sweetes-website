@@ -253,3 +253,19 @@ h3{font-size:24px;font-weight:600}
 .event li span{font-family:var(--label);font-size:15px;opacity:.8}
 @media (max-width:980px){.events{grid-template-columns:1fr;gap:16px}}
 .story-art img{object-position:50% 30%}
+
+/* logo and address in the header */
+.brand img{width:56px;height:56px;object-fit:cover}
+.brand span{white-space:nowrap}
+.top-addr{font-family:var(--label);font-size:13px;line-height:1.35;letter-spacing:.02em;text-decoration:none;opacity:.85;border-left:1px solid var(--line);padding-left:20px;white-space:nowrap}
+.top-addr b{display:block;font-weight:500;color:var(--accent)}
+.top-addr:hover{opacity:1;text-decoration:underline}
+.banner{text-wrap:balance}
+@media (max-width:980px){.top:has(.bag-btn:not([hidden])) .top-addr{display:none}}
+@media (max-width:640px){
+  .brand img{width:56px;height:56px}
+  .top .brand{min-height:62px}
+  .top-inner{padding-top:6px}
+  .top-addr{border-left:0;padding:0;text-align:right}
+}
+@media (max-width:640px){html{scroll-padding-top:128px}}

@@ -15,7 +15,7 @@ const ORDER_URL = "menu.html";
    It opens by itself at this time. To keep it closed longer, change the date.
    To open right away, change it to a date that has already passed. */
 const ORDERS_OPEN_AT = "2027-01-02T00:00:00-06:00";
-const ORDERS_OPEN_TEXT = "January 2";
+const ORDERS_OPEN_TEXT = "January\u00a02";   // \u00a0 keeps the month and day on one line
 
 /* Square items to leave off the website menu (exact names from Square). */
 const HIDE_ITEMS = [
