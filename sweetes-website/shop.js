@@ -5,7 +5,7 @@
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(c) { return '$' + (c / 100).toFixed(2); }
   var closed = Date.now() < Date.parse(ORDERS_OPEN_AT);
-  $('banner').textContent = closed ? 'Online ordering opens ' + ORDERS_OPEN_TEXT + '. Take a look around until then.' : s.banner;
+  $('banner').textContent = closed ? 'Online ordering opens ' + ORDERS_OPEN_TEXT + '.\nThank you for supporting my small business.' : s.banner;
   if (closed) {
     $('bag-open').hidden = true;
     document.querySelector('.shop-head .eyebrow').textContent = 'Ordering opens ' + ORDERS_OPEN_TEXT;

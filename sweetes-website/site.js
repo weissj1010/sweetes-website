@@ -9,7 +9,7 @@
   function pic(p) { return s.photos ? p.replace('images/products/', s.photos) : p; }
 
   var closed = Date.now() < Date.parse(ORDERS_OPEN_AT);
-  $('banner').textContent = closed ? 'Online ordering opens ' + ORDERS_OPEN_TEXT + '. Take a look around until then.' : s.banner;
+  $('banner').textContent = closed ? 'Online ordering opens ' + ORDERS_OPEN_TEXT + '.\nThank you for supporting my small business.' : s.banner;
   $('hero-eyebrow').textContent = s.hero.eyebrow;
   $('hero-italic').textContent = s.hero.titleItalic;
   $('hero-title').textContent = s.hero.title;
