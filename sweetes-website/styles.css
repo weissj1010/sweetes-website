@@ -273,3 +273,6 @@ h3{font-size:24px;font-weight:600}
 /* designer credit in the footer */
 .legal .credit{float:right;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.legal .credit{float:none;display:block;margin-top:8px}}
+
+/* pickup note above the checkout button */
+.pickup-note{margin:0 0 14px;padding:12px 14px;background:#fff;border:1px solid var(--accent);border-radius:4px;font-size:15px;line-height:1.45;text-align:center}

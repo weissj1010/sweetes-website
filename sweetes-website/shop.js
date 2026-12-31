@@ -93,6 +93,7 @@
     $('bag-subtotal').textContent = money(sub);
     var delivery = $('method-delivery').checked;
     $('bag-delivery-row').hidden = !delivery;
+    $('pickup-note').hidden = delivery;
     $('bag-delivery').textContent = sub >= 10000 ? 'Free' : '$15.00';
     $('delivery-price').textContent = sub >= 10000 ? 'Free' : '$15';
   }
